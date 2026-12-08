@@ -12,7 +12,7 @@
 2026-12-08T05:05:49Z $ docker compose -f docker-compose.yml -p db-restore-drill stop db-restore
 2026-12-08T05:05:50Z   | Container drill-db-restore Stopping 
 2026-12-08T05:05:50Z   |  Container drill-db-restore Stopped
-2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v E:/AI接单/Clawhunt-2/delivery/work/2951/repo/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
+2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v <repo>/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
 2026-12-08T05:05:51Z $ docker compose -f docker-compose.yml -p db-restore-drill start db-restore
 2026-12-08T05:05:52Z   | Container drill-db-restore Starting 
 2026-12-08T05:05:52Z   |  Container drill-db-restore Started

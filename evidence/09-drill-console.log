@@ -1,4 +1,7 @@
-‣牤汩⁬ⴭ慴杲瑥琭浩⁥〲㘲ㄭⴲ㠰ご㨵㔰〺娶†〲㘲ㄭⴲ㠰ご㨵㔰㐺娷਍2026-12-08T05:05:47Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+# 控制台输出（stdout）：日志行来自脚本自身 UTF-8 日志，末尾为 summary_payload 的 JSON
+# 原始抓取经 Windows 控制台代码页转码导致中文乱码，此处按同内容重新落盘
+
+2026-12-08T05:05:47Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
 2026-12-08T05:05:47Z guard 1 passed: no production marker on the configured restore target
 2026-12-08T05:05:47Z guard 2 passed: cluster_name=drill-restore-temp system_identifier=7716794603308048422
 2026-12-08T05:05:47Z selected base backup 20261208T050444Z-nightly created 2026-12-08T05:04:44+00:00
@@ -12,7 +15,7 @@
 2026-12-08T05:05:49Z $ docker compose -f docker-compose.yml -p db-restore-drill stop db-restore
 2026-12-08T05:05:50Z   | Container drill-db-restore Stopping 
 2026-12-08T05:05:50Z   |  Container drill-db-restore Stopped
-2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v E:/AI�ӵ�/Clawhunt-2/delivery/work/2951/repo/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
+2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v <repo>/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
 2026-12-08T05:05:51Z $ docker compose -f docker-compose.yml -p db-restore-drill start db-restore
 2026-12-08T05:05:52Z   | Container drill-db-restore Starting 
 2026-12-08T05:05:52Z   |  Container drill-db-restore Started
@@ -29,6 +32,7 @@
 2026-12-08T05:05:55Z check post_target_absent: ok
 2026-12-08T05:05:55Z [stage] verify finished in 0.27s
 2026-12-08T05:05:55Z report written to reports\drill-report.md
+
 {
   "drill_id": "drill-20261208T050547Z-988ea4",
   "success": true,
@@ -53,7 +57,7 @@
       "detail": {
         "bytes": 134739322,
         "objects": 9,
-        "note": "9 ������ 128.5 MiB��sha256 ���嵥һ��"
+        "note": "9 个对象 128.5 MiB，sha256 与清单一致"
       }
     },
     {
@@ -65,7 +69,7 @@
         "base_bytes": 17143334,
         "wal_bytes": 117590628,
         "segments": 8,
-        "note": "AES-256-GCM ���� 9 ���������� sha256 У��ͨ����8 �� WAL �ξ���"
+        "note": "AES-256-GCM 解密 9 个对象，明文 sha256 校验通过，8 个 WAL 段就绪"
       }
     },
     {
@@ -74,7 +78,7 @@
       "started_at": "2026-12-08T05:05:49+00:00",
       "finished_at": "2026-12-08T05:05:54+00:00",
       "detail": {
-        "note": "�������Ŀ¼������������ݡ�д recovery ���á������ʱʵ��"
+        "note": "清空数据目录、解包基础备份、写 recovery 配置、启动临时实例"
       }
     },
     {
@@ -85,7 +89,7 @@
       "detail": {
         "segments_replayed": 3,
         "last_replayed_lsn": "0/700CE70",
-        "note": "�ط� 3 �� WAL �κ���Ŀ��ʱ�������"
+        "note": "重放 3 个 WAL 段后在目标时间点提升"
       }
     },
     {
@@ -94,7 +98,7 @@
       "started_at": "2026-12-08T05:05:54+00:00",
       "finished_at": "2026-12-08T05:05:55+00:00",
       "detail": {
-        "note": "7/7 ��ͨ��"
+        "note": "7/7 项通过"
       }
     }
   ],
@@ -116,7 +120,7 @@
         "system_identifier": "7716794604337287206"
       },
       "detail": {
-        "note": "�ָ���� system identifier ��������������Ⱥһ��"
+        "note": "恢复库的 system identifier 与基础备份所属集群一致"
       }
     },
     {
@@ -261,4 +265,3 @@
   },
   "exit_code": 0
 }
-EXIT_CODE=0
