@@ -17,7 +17,7 @@ scripts/capture_snapshot.py 采集源库快照（行数、扩展、Alembic、每
 scripts/seed_source.py       生成虚构数据（initial / post-backup / post-target 三阶段）
 alembic/                     迁移脚本（6 张关键表 + audit_log + pgvector 列）
 tests/                       pytest：守卫、加密、对象存储、校验、报告渲染
-reports/                     scripts/drill-example-report.md 是真实演练报告样例
+reports/                     drill-example-report.md 是真实演练报告样例
 ```
 
 ## 环境要求
@@ -93,7 +93,7 @@ DRILL_INTEGRATION=1 python -m pytest -q -m integration   # 需要 compose 已启
 
 ## 已知限制
 
-* 数据集为 11.2 万行、17 MB 明文，实测 RTO 6.8 秒，仅用于验证流程正确性与口径一致性，生产基线需按真实数据量重测；
+* 数据集为 11.24 万行、密文 128.5 MiB，实测 RTO 7.5 秒，仅用于验证流程正确性与口径一致性，生产基线需按真实数据量重测；
 * 本地目录桶模拟对象存储的 key 布局与校验语义，不含跨区复制与生命周期规则；
 * WAL 归档代理为单进程轮询，生产应交给 wal-g/pgBackRest 或调度系统；
 * 不覆盖时间线切换（原库 promote 后继续写入）场景；
