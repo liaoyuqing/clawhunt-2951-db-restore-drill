@@ -1,0 +1,264 @@
+‣牤汩⁬ⴭ慴杲瑥琭浩⁥〲㘲ㄭⴲ㠰ご㨵㔰〺娶†〲㘲ㄭⴲ㠰ご㨵㔰㐺娷਍2026-12-08T05:05:47Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+2026-12-08T05:05:47Z guard 1 passed: no production marker on the configured restore target
+2026-12-08T05:05:47Z guard 2 passed: cluster_name=drill-restore-temp system_identifier=7716794603308048422
+2026-12-08T05:05:47Z selected base backup 20261208T050444Z-nightly created 2026-12-08T05:04:44+00:00
+2026-12-08T05:05:47Z [stage] download started
+2026-12-08T05:05:47Z downloaded 9 objects, 128.5 MiB
+2026-12-08T05:05:47Z [stage] download finished in 0.24s
+2026-12-08T05:05:47Z [stage] decrypt started
+2026-12-08T05:05:49Z decrypted base backup and staged 8 WAL segments
+2026-12-08T05:05:49Z [stage] decrypt finished in 1.54s
+2026-12-08T05:05:49Z [stage] restore started
+2026-12-08T05:05:49Z $ docker compose -f docker-compose.yml -p db-restore-drill stop db-restore
+2026-12-08T05:05:50Z   | Container drill-db-restore Stopping 
+2026-12-08T05:05:50Z   |  Container drill-db-restore Stopped
+2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v E:/AI�ӵ�/Clawhunt-2/delivery/work/2951/repo/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
+2026-12-08T05:05:51Z $ docker compose -f docker-compose.yml -p db-restore-drill start db-restore
+2026-12-08T05:05:52Z   | Container drill-db-restore Starting 
+2026-12-08T05:05:52Z   |  Container drill-db-restore Started
+2026-12-08T05:05:54Z [stage] restore finished in 5.21s
+2026-12-08T05:05:54Z [stage] replay_wal started
+2026-12-08T05:05:54Z [stage] replay_wal finished in 0.21s
+2026-12-08T05:05:54Z [stage] verify started
+2026-12-08T05:05:55Z check recovery_complete: ok
+2026-12-08T05:05:55Z check backup_identity: ok
+2026-12-08T05:05:55Z check extensions: ok
+2026-12-08T05:05:55Z check alembic_version: ok
+2026-12-08T05:05:55Z check row_counts: ok
+2026-12-08T05:05:55Z check row_hashes: ok
+2026-12-08T05:05:55Z check post_target_absent: ok
+2026-12-08T05:05:55Z [stage] verify finished in 0.27s
+2026-12-08T05:05:55Z report written to reports\drill-report.md
+{
+  "drill_id": "drill-20261208T050547Z-988ea4",
+  "success": true,
+  "failure": null,
+  "started_at": "2026-12-08T05:05:47+00:00",
+  "finished_at": "2026-12-08T05:05:55+00:00",
+  "target_time": "2026-12-08T05:05:06+00:00",
+  "backup_id": "20261208T050444Z-nightly",
+  "backup_created_at": "2026-12-08T05:04:44+00:00",
+  "rto_seconds": 7.463,
+  "rto_db_ready_seconds": 7.197,
+  "rto_budget_seconds": 3600,
+  "rpo_rows": 0,
+  "rpo_bound_seconds": 60.0,
+  "archive_lag_seconds": 22.3,
+  "stages": [
+    {
+      "name": "download",
+      "seconds": 0.236,
+      "started_at": "2026-12-08T05:05:47+00:00",
+      "finished_at": "2026-12-08T05:05:47+00:00",
+      "detail": {
+        "bytes": 134739322,
+        "objects": 9,
+        "note": "9 ������ 128.5 MiB��sha256 ���嵥һ��"
+      }
+    },
+    {
+      "name": "decrypt",
+      "seconds": 1.537,
+      "started_at": "2026-12-08T05:05:47+00:00",
+      "finished_at": "2026-12-08T05:05:49+00:00",
+      "detail": {
+        "base_bytes": 17143334,
+        "wal_bytes": 117590628,
+        "segments": 8,
+        "note": "AES-256-GCM ���� 9 ���������� sha256 У��ͨ����8 �� WAL �ξ���"
+      }
+    },
+    {
+      "name": "restore",
+      "seconds": 5.212,
+      "started_at": "2026-12-08T05:05:49+00:00",
+      "finished_at": "2026-12-08T05:05:54+00:00",
+      "detail": {
+        "note": "�������Ŀ¼������������ݡ�д recovery ���á������ʱʵ��"
+      }
+    },
+    {
+      "name": "replay_wal",
+      "seconds": 0.211,
+      "started_at": "2026-12-08T05:05:54+00:00",
+      "finished_at": "2026-12-08T05:05:54+00:00",
+      "detail": {
+        "segments_replayed": 3,
+        "last_replayed_lsn": "0/700CE70",
+        "note": "�ط� 3 �� WAL �κ���Ŀ��ʱ�������"
+      }
+    },
+    {
+      "name": "verify",
+      "seconds": 0.266,
+      "started_at": "2026-12-08T05:05:54+00:00",
+      "finished_at": "2026-12-08T05:05:55+00:00",
+      "detail": {
+        "note": "7/7 ��ͨ��"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "recovery_complete",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": {}
+    },
+    {
+      "name": "backup_identity",
+      "ok": true,
+      "expected": {
+        "system_identifier": "7716794604337287206"
+      },
+      "actual": {
+        "system_identifier": "7716794604337287206"
+      },
+      "detail": {
+        "note": "�ָ���� system identifier ��������������Ⱥһ��"
+      }
+    },
+    {
+      "name": "extensions",
+      "ok": true,
+      "expected": {
+        "count": 2,
+        "names": [
+          "plpgsql",
+          "vector"
+        ]
+      },
+      "actual": {
+        "count": 2,
+        "names": [
+          "plpgsql",
+          "vector"
+        ]
+      },
+      "detail": {
+        "missing": {},
+        "version_mismatch": {}
+      }
+    },
+    {
+      "name": "alembic_version",
+      "ok": true,
+      "expected": "0001init",
+      "actual": "0001init",
+      "detail": {}
+    },
+    {
+      "name": "row_counts",
+      "ok": true,
+      "expected": {
+        "tables": {
+          "member_org": 2000,
+          "contact": 20400,
+          "crm_event": 3000,
+          "registration": 52000,
+          "opportunity": 15000,
+          "kb_article": 12000,
+          "audit_log": 8000
+        },
+        "total": 112400
+      },
+      "actual": {
+        "tables": {
+          "member_org": 2000,
+          "contact": 20400,
+          "crm_event": 3000,
+          "registration": 52000,
+          "opportunity": 15000,
+          "kb_article": 12000,
+          "audit_log": 8000
+        },
+        "total": 112400
+      },
+      "detail": {
+        "diffs": {}
+      }
+    },
+    {
+      "name": "row_hashes",
+      "ok": true,
+      "expected": {
+        "rows_compared": 300,
+        "per_table": {
+          "member_org": 50,
+          "contact": 50,
+          "crm_event": 50,
+          "registration": 50,
+          "opportunity": 50,
+          "kb_article": 50
+        }
+      },
+      "actual": {
+        "rows_compared": 300,
+        "mismatched": 0
+      },
+      "detail": {
+        "mismatched": []
+      }
+    },
+    {
+      "name": "post_target_absent",
+      "ok": true,
+      "expected": {
+        "rows_after_target": 0
+      },
+      "actual": {
+        "rows_after_target": 0
+      },
+      "detail": {
+        "where": "email LIKE 'post-target-%'"
+      }
+    }
+  ],
+  "check_detail": {
+    "post_target_rows": 0,
+    "row_counts": {
+      "ok": true,
+      "expected": {
+        "member_org": 2000,
+        "contact": 20400,
+        "crm_event": 3000,
+        "registration": 52000,
+        "opportunity": 15000,
+        "kb_article": 12000,
+        "audit_log": 8000
+      },
+      "actual": {
+        "member_org": 2000,
+        "contact": 20400,
+        "crm_event": 3000,
+        "registration": 52000,
+        "opportunity": 15000,
+        "kb_article": 12000,
+        "audit_log": 8000
+      }
+    },
+    "row_hashes": {
+      "ok": true,
+      "rows_compared": 300,
+      "per_table": {
+        "member_org": 50,
+        "contact": 50,
+        "crm_event": 50,
+        "registration": 50,
+        "opportunity": 50,
+        "kb_article": 50
+      },
+      "mismatched": 0
+    },
+    "restored_identity": {
+      "system_identifier": "7716794604337287206",
+      "cluster_name": "drill-restore-temp",
+      "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+      "database": "drill",
+      "user": "drill"
+    }
+  },
+  "exit_code": 0
+}
+EXIT_CODE=0

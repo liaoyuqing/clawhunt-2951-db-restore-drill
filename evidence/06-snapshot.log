@@ -1,0 +1,24 @@
+# target_time = 2026-12-08T05:05:06Z
+# capture_snapshot at 2026-12-08T05:05:08Z
+{
+  "out": "drill\\source-snapshot.json",
+  "captured_at": "2026-12-08T05:05:09+00:00",
+  "target_time": "2026-12-08T05:05:06+00:00",
+  "tables": {
+    "member_org": 2000,
+    "contact": 20400,
+    "crm_event": 3000,
+    "registration": 52000,
+    "opportunity": 15000,
+    "kb_article": 12000,
+    "audit_log": 8000
+  },
+  "sample_rows_per_table": 50,
+  "total_rows": 112400,
+  "extensions": {
+    "plpgsql": "1.0",
+    "vector": "0.8.7"
+  },
+  "alembic_revision": "0001init",
+  "wal_segments": 7
+}

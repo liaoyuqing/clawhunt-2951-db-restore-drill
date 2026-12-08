@@ -1,0 +1,31 @@
+2026-12-08T05:05:47Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+2026-12-08T05:05:47Z guard 1 passed: no production marker on the configured restore target
+2026-12-08T05:05:47Z guard 2 passed: cluster_name=drill-restore-temp system_identifier=7716794603308048422
+2026-12-08T05:05:47Z selected base backup 20261208T050444Z-nightly created 2026-12-08T05:04:44+00:00
+2026-12-08T05:05:47Z [stage] download started
+2026-12-08T05:05:47Z downloaded 9 objects, 128.5 MiB
+2026-12-08T05:05:47Z [stage] download finished in 0.24s
+2026-12-08T05:05:47Z [stage] decrypt started
+2026-12-08T05:05:49Z decrypted base backup and staged 8 WAL segments
+2026-12-08T05:05:49Z [stage] decrypt finished in 1.54s
+2026-12-08T05:05:49Z [stage] restore started
+2026-12-08T05:05:49Z $ docker compose -f docker-compose.yml -p db-restore-drill stop db-restore
+2026-12-08T05:05:50Z   | Container drill-db-restore Stopping 
+2026-12-08T05:05:50Z   |  Container drill-db-restore Stopped
+2026-12-08T05:05:50Z $ docker run --rm --entrypoint bash -v drill-restore-pgdata:/pgdata -v E:/AI接单/Clawhunt-2/delivery/work/2951/repo/drill/work/restore:/restore:ro db-restore-drill/pg16:local -c set -eu; rm -rf /pgdata/* /pgdata/.[!.]* 2>/dev/null || true; tar -xzf /restore/base.tar.gz -C /pgdata; mkdir -p /pgdata/pg_wal; cat /restore/recovery-auto.conf >> /pgdata/postgresql.auto.conf; touch /pgdata/recovery.signal; chown -R postgres:postgres /pgdata; chmod 700 /pgdata
+2026-12-08T05:05:51Z $ docker compose -f docker-compose.yml -p db-restore-drill start db-restore
+2026-12-08T05:05:52Z   | Container drill-db-restore Starting 
+2026-12-08T05:05:52Z   |  Container drill-db-restore Started
+2026-12-08T05:05:54Z [stage] restore finished in 5.21s
+2026-12-08T05:05:54Z [stage] replay_wal started
+2026-12-08T05:05:54Z [stage] replay_wal finished in 0.21s
+2026-12-08T05:05:54Z [stage] verify started
+2026-12-08T05:05:55Z check recovery_complete: ok
+2026-12-08T05:05:55Z check backup_identity: ok
+2026-12-08T05:05:55Z check extensions: ok
+2026-12-08T05:05:55Z check alembic_version: ok
+2026-12-08T05:05:55Z check row_counts: ok
+2026-12-08T05:05:55Z check row_hashes: ok
+2026-12-08T05:05:55Z check post_target_absent: ok
+2026-12-08T05:05:55Z [stage] verify finished in 0.27s
+2026-12-08T05:05:55Z report written to reports\drill-report.md

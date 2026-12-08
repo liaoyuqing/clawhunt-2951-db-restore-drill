@@ -1,0 +1,14 @@
+# make_backup  2026-12-08T05:04:44Z
+[backup] 20261208T050444Z-nightly -> drill\backup\20261208T050444Z-nightly
+$ docker exec -u postgres drill-db-source rm -rf /backup/20261208T050444Z-nightly
+$ docker exec -u postgres drill-db-source pg_basebackup -D /backup/20261208T050444Z-nightly -Ft -z -X stream -c fast --no-sync -U drill -l nightly
+{
+  "backup_id": "20261208T050444Z-nightly",
+  "created_at": "2026-12-08T05:04:44+00:00",
+  "ciphertext_bytes": 17294421,
+  "total_rows": 110000,
+  "system_identifier": "7716794604337287206",
+  "wal_lsn": "0/6000000",
+  "manifest": "basebackups/20261208T050444Z-nightly/manifest.json"
+}
+elapsed_marker  2026-12-08T05:04:49Z

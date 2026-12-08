@@ -1,0 +1,62 @@
+docker :  Image db-restore-drill/pg16:local Building 
+At line:6 char:1
++ docker compose up -d --build *> evidence/00-compose-up.log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Image db-resto...local Building :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+#1 [internal] load local bake definitions
+#1 reading from stdin 601B 0.0s done
+#1 DONE 0.0s
+
+#2 [internal] load build definition from Dockerfile.pg16
+#2 transferring dockerfile: 586B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/postgres:16
+#3 DONE 0.1s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [1/2] FROM docker.io/library/postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+#5 resolve docker.io/library/postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+#5 resolve docker.io/library/postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a 0.0s done
+#5 DONE 0.0s
+
+#6 [2/2] RUN apt-get update     && apt-get install -y --no-install-recommends postgresql-16-pgvector     && rm -rf /var/lib/apt/lists/*
+#6 CACHED
+
+#7 exporting to image
+#7 exporting layers 0.0s done
+#7 exporting manifest sha256:dac90a1d17d44a89dfac07ed208d93d47827832f09f21c3a4c9e40bc44ebc9b7 done
+#7 exporting config sha256:1af96b6da49a6aa52767f0668530eddf516ed9eee9460dc38554c4d2f88d8d78 done
+#7 exporting attestation manifest sha256:08f963881492702789391d8730fa299aecee3447387b3e754b93af90adeab6c8
+#7 exporting attestation manifest sha256:08f963881492702789391d8730fa299aecee3447387b3e754b93af90adeab6c8 0.0s done
+#7 exporting manifest list sha256:5e1446e4510291a55258b35210a4992cfb9453e45a2dd01e6da42cfadc06e586 0.0s done
+#7 naming to docker.io/db-restore-drill/pg16:local 0.0s done
+#7 unpacking to docker.io/db-restore-drill/pg16:local 0.0s done
+#7 DONE 0.2s
+
+#8 resolving provenance for metadata file
+#8 DONE 0.0s
+ Image db-restore-drill/pg16:local Built 
+ Network db-restore-drill_default Creating 
+ Volume drill-source-pgdata Creating 
+ Volume drill-restore-pgdata Creating 
+ Volume drill-source-pgdata Created 
+ Volume drill-restore-pgdata Created 
+ Network db-restore-drill_default Created 
+ Container drill-objectstore Creating 
+ Container drill-db-source Creating 
+ Container drill-db-restore Creating 
+ Container drill-db-source Created 
+ Container drill-objectstore Created 
+ Container drill-db-restore Created 
+ Container drill-objectstore Starting 
+ Container drill-db-restore Starting 
+ Container drill-db-source Starting 
+ Container drill-objectstore Started 
+ Container drill-db-restore Started 
+ Container drill-db-source Started 

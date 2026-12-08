@@ -1,0 +1,27 @@
+# seed initial  2026-12-08T05:04:24Z
+{
+  "phase": "initial",
+  "seed": 20261208,
+  "written": {
+    "member_org": 2000,
+    "contact": 20000,
+    "crm_event": 3000,
+    "registration": 50000,
+    "opportunity": 15000,
+    "kb_article": 12000,
+    "audit_log": 8000
+  },
+  "tables": {
+    "member_org": 2000,
+    "contact": 20000,
+    "crm_event": 3000,
+    "registration": 50000,
+    "opportunity": 15000,
+    "kb_article": 12000,
+    "audit_log": 8000
+  },
+  "total_rows": 110000,
+  "started_at": "2026-12-08T05:04:24.724995+00:00",
+  "finished_at": "2026-12-08T05:04:31.058410+00:00"
+}
+elapsed_seconds=6.899  2026-12-08T05:04:31Z

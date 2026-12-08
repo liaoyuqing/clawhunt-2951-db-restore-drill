@@ -1,0 +1,22 @@
+# seed post-backup  2026-12-08T05:04:49Z
+{
+  "phase": "post-backup",
+  "seed": 20261208,
+  "written": {
+    "contact": 400,
+    "registration": 2000,
+    "opportunity_updates": 1500
+  },
+  "tables": {
+    "member_org": 2000,
+    "contact": 20400,
+    "crm_event": 3000,
+    "registration": 52000,
+    "opportunity": 15000,
+    "kb_article": 12000,
+    "audit_log": 8000
+  },
+  "total_rows": 112400,
+  "started_at": "2026-12-08T05:04:49.765139+00:00",
+  "finished_at": "2026-12-08T05:04:50.955929+00:00"
+}

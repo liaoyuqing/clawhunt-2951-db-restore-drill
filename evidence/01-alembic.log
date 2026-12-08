@@ -1,0 +1,10 @@
+# alembic upgrade head  2026-12-08T05:04:23Z
+python : INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+At line:17 char:1
++ python -m alembic upgrade head *>&1 | Tee-Object -Append evidence/01- ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (INFO  [alembic....PostgresqlImpl.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 0001init, initial schema for the member portal drill fixture

@@ -1,0 +1,21 @@
+# seed post-target  2026-12-08T05:05:21Z
+{
+  "phase": "post-target",
+  "seed": 20261208,
+  "written": {
+    "contact": 300
+  },
+  "tables": {
+    "member_org": 2000,
+    "contact": 20700,
+    "crm_event": 3000,
+    "registration": 52000,
+    "opportunity": 15000,
+    "kb_article": 12000,
+    "audit_log": 8000
+  },
+  "total_rows": 112700,
+  "started_at": "2026-12-08T05:05:21.681265+00:00",
+  "finished_at": "2026-12-08T05:05:21.749891+00:00"
+}
+300

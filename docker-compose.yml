@@ -1,0 +1,98 @@
+# Restore drill environment: one source instance, one isolated restore
+# instance, one bucket directory that plays the part of the object store.
+#
+#   cp .env.example .env
+#   docker compose up -d --build
+#   docker compose ps
+name: db-restore-drill
+
+services:
+  db-source:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.pg16
+    image: db-restore-drill/pg16:local
+    container_name: drill-db-source
+    command:
+      - postgres
+      - -c
+      - cluster_name=member-portal-src
+      - -c
+      - wal_level=replica
+      - -c
+      - archive_mode=on
+      - -c
+      - archive_command=cp %p /archive/%f
+      - -c
+      - archive_timeout=60
+      - -c
+      - max_wal_senders=10
+      - -c
+      - track_commit_timestamp=on
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_USER: drill
+      POSTGRES_DB: drill
+    ports:
+      - "15440:5432"
+    volumes:
+      - drill-source-pgdata:/var/lib/postgresql/data
+      - ./drill/archive:/archive
+      - ./drill/backup:/backup
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drill -d drill"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  db-restore:
+    image: db-restore-drill/pg16:local
+    container_name: drill-db-restore
+    command:
+      - postgres
+      - -c
+      - cluster_name=drill-restore-temp
+      - -c
+      - wal_level=replica
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      POSTGRES_USER: drill
+      POSTGRES_DB: drill
+    ports:
+      - "15441:5432"
+    volumes:
+      - drill-restore-pgdata:/var/lib/postgresql/data
+      - ./drill/work/restore/archive:/archive:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U drill -d drill"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  objectstore:
+    image: db-restore-drill/pg16:local
+    container_name: drill-objectstore
+    entrypoint: ["bash", "-c"]
+    command:
+      - >
+        mkdir -p /bucket/basebackups /bucket/wal
+        && printf 'local directory bucket (object store stand-in)\n' > /bucket/README.txt
+        && touch /bucket/.ready
+        && exec sleep infinity
+    volumes:
+      - ./drill/objectstore:/bucket
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /bucket/.ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  drill-source-pgdata:
+    name: drill-source-pgdata
+  drill-restore-pgdata:
+    name: drill-restore-pgdata

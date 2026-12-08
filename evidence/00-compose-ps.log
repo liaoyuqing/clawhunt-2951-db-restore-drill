@@ -1,0 +1,4 @@
+NAME                STATUS
+drill-db-restore    Up 8 seconds (healthy)
+drill-db-source     Up 8 seconds (healthy)
+drill-objectstore   Up 9 seconds (healthy)

@@ -1,0 +1,11 @@
+# PostgreSQL 16 + pgvector for the restore drill environment.
+# The official image already points apt at the PGDG repository, so the
+# extension ships as a package instead of a source build.
+FROM postgres:16
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends postgresql-16-pgvector \
+    && rm -rf /var/lib/apt/lists/*
+
+LABEL org.opencontainers.image.title="db-restore-drill-pg16" \
+      org.opencontainers.image.description="PostgreSQL 16 with pgvector, used as both the drill source and the isolated restore instance"

@@ -1,0 +1,24 @@
+docker :  Container drill-objectstore Stopping 
+At line:4 char:1
++ docker compose down -v --remove-orphans *> evidence/00-teardown.log
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( Container drill-objectstore Stopping :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+ Container drill-db-restore Stopping 
+ Container drill-db-source Stopping 
+ Container drill-db-restore Stopped 
+ Container drill-db-restore Removing 
+ Container drill-db-restore Removed 
+ Container drill-db-source Stopped 
+ Container drill-db-source Removing 
+ Container drill-db-source Removed 
+ Container drill-objectstore Stopped 
+ Container drill-objectstore Removing 
+ Container drill-objectstore Removed 
+ Volume drill-source-pgdata Removing 
+ Volume drill-restore-pgdata Removing 
+ Network db-restore-drill_default Removing 
+ Volume drill-restore-pgdata Removed 
+ Volume drill-source-pgdata Removed 
+ Network db-restore-drill_default Removed 

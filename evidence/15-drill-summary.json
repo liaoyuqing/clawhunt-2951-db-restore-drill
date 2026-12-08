@@ -1,0 +1,232 @@
+{
+  "drill_id": "drill-20261208T050547Z-988ea4",
+  "success": true,
+  "failure": null,
+  "started_at": "2026-12-08T05:05:47+00:00",
+  "finished_at": "2026-12-08T05:05:55+00:00",
+  "target_time": "2026-12-08T05:05:06+00:00",
+  "backup_id": "20261208T050444Z-nightly",
+  "backup_created_at": "2026-12-08T05:04:44+00:00",
+  "rto_seconds": 7.463,
+  "rto_db_ready_seconds": 7.197,
+  "rto_budget_seconds": 3600,
+  "rpo_rows": 0,
+  "rpo_bound_seconds": 60.0,
+  "archive_lag_seconds": 22.3,
+  "stages": [
+    {
+      "name": "download",
+      "seconds": 0.236,
+      "started_at": "2026-12-08T05:05:47+00:00",
+      "finished_at": "2026-12-08T05:05:47+00:00",
+      "detail": {
+        "bytes": 134739322,
+        "objects": 9,
+        "note": "9 个对象 128.5 MiB，sha256 与清单一致"
+      }
+    },
+    {
+      "name": "decrypt",
+      "seconds": 1.537,
+      "started_at": "2026-12-08T05:05:47+00:00",
+      "finished_at": "2026-12-08T05:05:49+00:00",
+      "detail": {
+        "base_bytes": 17143334,
+        "wal_bytes": 117590628,
+        "segments": 8,
+        "note": "AES-256-GCM 解密 9 个对象，明文 sha256 校验通过，8 个 WAL 段就绪"
+      }
+    },
+    {
+      "name": "restore",
+      "seconds": 5.212,
+      "started_at": "2026-12-08T05:05:49+00:00",
+      "finished_at": "2026-12-08T05:05:54+00:00",
+      "detail": {
+        "note": "清空数据目录、解包基础备份、写 recovery 配置、启动临时实例"
+      }
+    },
+    {
+      "name": "replay_wal",
+      "seconds": 0.211,
+      "started_at": "2026-12-08T05:05:54+00:00",
+      "finished_at": "2026-12-08T05:05:54+00:00",
+      "detail": {
+        "segments_replayed": 3,
+        "last_replayed_lsn": "0/700CE70",
+        "note": "重放 3 个 WAL 段后在目标时间点提升"
+      }
+    },
+    {
+      "name": "verify",
+      "seconds": 0.266,
+      "started_at": "2026-12-08T05:05:54+00:00",
+      "finished_at": "2026-12-08T05:05:55+00:00",
+      "detail": {
+        "note": "7/7 项通过"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "name": "recovery_complete",
+      "ok": true,
+      "expected": false,
+      "actual": false,
+      "detail": {}
+    },
+    {
+      "name": "backup_identity",
+      "ok": true,
+      "expected": {
+        "system_identifier": "7716794604337287206"
+      },
+      "actual": {
+        "system_identifier": "7716794604337287206"
+      },
+      "detail": {
+        "note": "恢复库的 system identifier 与基础备份所属集群一致"
+      }
+    },
+    {
+      "name": "extensions",
+      "ok": true,
+      "expected": {
+        "count": 2,
+        "names": [
+          "plpgsql",
+          "vector"
+        ]
+      },
+      "actual": {
+        "count": 2,
+        "names": [
+          "plpgsql",
+          "vector"
+        ]
+      },
+      "detail": {
+        "missing": {},
+        "version_mismatch": {}
+      }
+    },
+    {
+      "name": "alembic_version",
+      "ok": true,
+      "expected": "0001init",
+      "actual": "0001init",
+      "detail": {}
+    },
+    {
+      "name": "row_counts",
+      "ok": true,
+      "expected": {
+        "tables": {
+          "member_org": 2000,
+          "contact": 20400,
+          "crm_event": 3000,
+          "registration": 52000,
+          "opportunity": 15000,
+          "kb_article": 12000,
+          "audit_log": 8000
+        },
+        "total": 112400
+      },
+      "actual": {
+        "tables": {
+          "member_org": 2000,
+          "contact": 20400,
+          "crm_event": 3000,
+          "registration": 52000,
+          "opportunity": 15000,
+          "kb_article": 12000,
+          "audit_log": 8000
+        },
+        "total": 112400
+      },
+      "detail": {
+        "diffs": {}
+      }
+    },
+    {
+      "name": "row_hashes",
+      "ok": true,
+      "expected": {
+        "rows_compared": 300,
+        "per_table": {
+          "member_org": 50,
+          "contact": 50,
+          "crm_event": 50,
+          "registration": 50,
+          "opportunity": 50,
+          "kb_article": 50
+        }
+      },
+      "actual": {
+        "rows_compared": 300,
+        "mismatched": 0
+      },
+      "detail": {
+        "mismatched": []
+      }
+    },
+    {
+      "name": "post_target_absent",
+      "ok": true,
+      "expected": {
+        "rows_after_target": 0
+      },
+      "actual": {
+        "rows_after_target": 0
+      },
+      "detail": {
+        "where": "email LIKE 'post-target-%'"
+      }
+    }
+  ],
+  "check_detail": {
+    "post_target_rows": 0,
+    "row_counts": {
+      "ok": true,
+      "expected": {
+        "member_org": 2000,
+        "contact": 20400,
+        "crm_event": 3000,
+        "registration": 52000,
+        "opportunity": 15000,
+        "kb_article": 12000,
+        "audit_log": 8000
+      },
+      "actual": {
+        "member_org": 2000,
+        "contact": 20400,
+        "crm_event": 3000,
+        "registration": 52000,
+        "opportunity": 15000,
+        "kb_article": 12000,
+        "audit_log": 8000
+      }
+    },
+    "row_hashes": {
+      "ok": true,
+      "rows_compared": 300,
+      "per_table": {
+        "member_org": 50,
+        "contact": 50,
+        "crm_event": 50,
+        "registration": 50,
+        "opportunity": 50,
+        "kb_article": 50
+      },
+      "mismatched": 0
+    },
+    "restored_identity": {
+      "system_identifier": "7716794604337287206",
+      "cluster_name": "drill-restore-temp",
+      "server_version": "16.16 (Debian 16.16-1.pgdg13+1)",
+      "database": "drill",
+      "user": "drill"
+    }
+  },
+  "exit_code": 0
+}

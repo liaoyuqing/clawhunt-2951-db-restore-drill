@@ -1,0 +1,12 @@
+# 恢复实例直查取证  2026-12-08T05:06:52Z
+SQL> select pg_is_in_recovery() as in_recovery
+f
+SQL> select count(*) from member_org union all select count(*) from contact
+2000
+20400
+SQL> select count(*) from contact where email like 'post-target-%'
+0
+SQL> select extname||'='||extversion from pg_extension where extname='vector'
+vector=0.8.7
+SQL> select version_num from alembic_version
+0001init

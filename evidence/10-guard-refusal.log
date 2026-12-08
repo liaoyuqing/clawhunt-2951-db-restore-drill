@@ -1,0 +1,18 @@
+# 生产标识拒绝演示  2026-12-08T05:06:27Z
+# 1) 目标主机命中 DRILL_PROTECTED_HOSTS
+2026-12-08T05:06:28Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+2026-12-08T05:06:28Z refused: production target detected: target host 'prod-member-portal.internal' is listed in DRILL_PROTECTED_HOSTS; target host 'prod-member-portal.internal' carries a production marker
+refused: production target detected: target host 'prod-member-portal.internal' is listed in DRILL_PROTECTED_HOSTS; target host 'prod-member-portal.internal' carries a production marker
+exit_code=3
+
+# 2) 环境开关 DRILL_TARGET_IS_PRODUCTION=1
+2026-12-08T05:06:28Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+refused: production target detected: DRILL_TARGET_IS_PRODUCTION is set for this run
+2026-12-08T05:06:28Z refused: production target detected: DRILL_TARGET_IS_PRODUCTION is set for this run
+exit_code=3
+
+# 3) 数据库名带 production 片段
+2026-12-08T05:06:29Z target time 2026-12-08T05:05:06+00:00; snapshot captured 2026-12-08T05:05:09+00:00
+refused: production target detected: target database 'production_members' carries a production marker
+2026-12-08T05:06:29Z refused: production target detected: target database 'production_members' carries a production marker
+exit_code=3
